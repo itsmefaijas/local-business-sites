@@ -1,0 +1,30 @@
+{
+  "name": "Al Waha Auto Care",
+  "kind": "Car service & repair",
+  "art": "garage",
+  "layout": "bold",
+  "tagline": "Honest servicing, AC repair and tyres. Same-day for most jobs.",
+  "tagline_ar": "صيانة سيارات موثوقة في نفس اليوم",
+  "city": "Sohar",
+  "theme": {
+    "bg": "#101418", "ink": "#f2f4f5", "primary": "#ffcc00", "accent": "#ff4d2e", "surface": "#1b2228",
+    "font_head": "Barlow Condensed", "font_body": "Barlow", "radius": 4
+  },
+  "phone": "+968 5555 0202",
+  "whatsapp": "+968 5555 0202",
+  "email": "service@example.com",
+  "address": "Industrial Area, Street 12, Sohar",
+  "maps_url": "https://maps.google.com/?q=Sohar+Industrial+Area",
+  "cta": "Book a service on WhatsApp",
+  "about": "A family-run workshop for Japanese, Korean and American cars. We quote before we start, show you the old parts, and send photos on WhatsApp while your car is on the lift.",
+  "highlights": ["Quote before work", "Genuine and OEM parts", "Pick-up in Sohar", "Fleet accounts"],
+  "services": [
+    {"name": "Oil and filter service", "desc": "Up to 5 litres of synthetic oil", "price": "From OMR 14"},
+    {"name": "AC check and regas", "desc": "Leak test and gas top-up", "price": "From OMR 18"},
+    {"name": "Brake pads", "desc": "Front or rear, parts and labour", "price": "From OMR 25"},
+    {"name": "Tyres and alignment", "desc": "Fitting, balancing, 4-wheel alignment", "price": "From OMR 8"},
+    {"name": "Battery replacement", "desc": "Tested and fitted on the spot", "price": "From OMR 30"},
+    {"name": "Pre-ROP inspection", "desc": "Check before registration renewal", "price": "OMR 10"}
+  ],
+  "hours": [["Saturday – Thursday", "7:30 – 19:00"], ["Friday", "Closed"]]
+}

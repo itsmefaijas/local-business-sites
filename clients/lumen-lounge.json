@@ -1,0 +1,30 @@
+{
+  "name": "Lumen Beauty Lounge",
+  "kind": "Ladies salon",
+  "art": "salon",
+  "layout": "split",
+  "tagline": "Hair, nails and bridal styling in a calm, private lounge.",
+  "tagline_ar": "صالون نسائي هادئ وخاص",
+  "city": "Dubai",
+  "theme": {
+    "bg": "#fbeff2", "ink": "#3a1730", "primary": "#b8336a", "accent": "#7fc8a9", "surface": "#ffffff",
+    "font_head": "Playfair Display", "font_body": "DM Sans", "radius": 999
+  },
+  "phone": "+971 55 555 0303",
+  "whatsapp": "+971 55 555 0303",
+  "email": "book@example.com",
+  "address": "Al Wasl Road, Jumeirah 1, Dubai",
+  "maps_url": "https://maps.google.com/?q=Jumeirah+1+Dubai",
+  "cta": "Book on WhatsApp",
+  "about": "A women-only lounge with private rooms for bridal parties. Our stylists work with every hair type, and we only use salon-grade, cruelty-free products.",
+  "highlights": ["Women-only staff", "Private bridal room", "Home visits", "Gift cards"],
+  "services": [
+    {"name": "Blow-dry", "desc": "Wash and style, any length", "price": "AED 120"},
+    {"name": "Colour and gloss", "desc": "Full colour with toner", "price": "From AED 350"},
+    {"name": "Gel manicure", "desc": "Shaping, cuticle care, gel", "price": "AED 140"},
+    {"name": "Bridal styling", "desc": "Trial plus wedding-day look", "price": "From AED 1,800"},
+    {"name": "Henna", "desc": "Hands, simple or full design", "price": "From AED 80"},
+    {"name": "Keratin treatment", "desc": "Smooth, frizz-free for months", "price": "From AED 600"}
+  ],
+  "hours": [["Saturday – Thursday", "10:00 – 22:00"], ["Friday", "14:00 – 22:00"]]
+}

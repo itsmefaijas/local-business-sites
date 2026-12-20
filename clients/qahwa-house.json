@@ -1,0 +1,30 @@
+{
+  "name": "Qahwa House",
+  "kind": "Specialty café",
+  "art": "cafe",
+  "layout": "poster",
+  "tagline": "Omani coffee, fresh dates and slow mornings in Al Khuwair.",
+  "tagline_ar": "قهوة عمانية وتمر طازج وصباحات هادئة",
+  "city": "Muscat",
+  "theme": {
+    "bg": "#f6ead8", "ink": "#2b1a10", "primary": "#6b3a1f", "accent": "#e0a030", "surface": "#fffaf2",
+    "font_head": "Fraunces", "font_body": "Work Sans", "radius": 18
+  },
+  "phone": "+968 5555 0101",
+  "whatsapp": "+968 5555 0101",
+  "email": "hello@example.com",
+  "address": "Way 3420, Al Khuwair, Muscat",
+  "maps_url": "https://maps.google.com/?q=Al+Khuwair+Muscat",
+  "cta": "Order on WhatsApp",
+  "about": "A small neighbourhood café serving cardamom qahwa, single-origin pour-overs and fresh pastries baked each morning. Bring a laptop, bring friends, or take a box of dates home.",
+  "highlights": ["Free parking", "Family seating", "Outdoor terrace", "Card and cash"],
+  "services": [
+    {"name": "Omani qahwa", "desc": "Cardamom and saffron, served with dates", "price": "OMR 0.800"},
+    {"name": "Pour-over", "desc": "Rotating single-origin beans", "price": "OMR 1.900"},
+    {"name": "Karak", "desc": "Strong spiced tea with milk", "price": "OMR 0.500"},
+    {"name": "Date cake", "desc": "Warm, with tahini caramel", "price": "OMR 1.500"},
+    {"name": "Breakfast tray", "desc": "Eggs, cheese, olives, bread", "price": "OMR 3.200"},
+    {"name": "Event catering", "desc": "Coffee and sweets for offices", "price": "On request"}
+  ],
+  "hours": [["Saturday – Thursday", "7:00 – 23:00"], ["Friday", "14:00 – 23:30"]]
+}

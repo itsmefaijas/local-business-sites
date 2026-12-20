@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local business sites</title>
+<meta name="claude:search" content="A one-page website template for local businesses such as cafés, garages and salons, where each client's name, services, prices, hours, contact details, colours, fonts and layout come from a small JSON file. A preview bar switches between sample clients, each with its own illustrated hero and look. Similar to a small-business landing page or a white-label site builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="fonts" rel="stylesheet" href="">
+<style>
+:root{--bg:#fff;--i:#111;--p:#333;--a:#c33;--s:#fafafa;--r:12px;--fh:system-ui;--fb:system-ui;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--i);font:17px/1.6 var(--fb),system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.pv{background:#0e0e12;color:#e9e9ee;font:14px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px max(4vw,16px)}
+.pv b{font-weight:600}
+.pv select{font:15px system-ui;min-height:40px;border-radius:6px;border:1px solid #444;background:#1c1c22;color:#fff;padding:0 8px}
+.pv a{color:#bcd;margin-left:auto}
+.pv .tag{color:#999}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--i) 12%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap}
+nav .logo{font:700 22px/1.1 var(--fh),serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:16px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.8}
+nav .links a:hover{opacity:1;text-decoration:underline}
+@media(max-width:640px){nav .links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r);background:var(--p);color:var(--bg);font-weight:600;text-decoration:none;border:2px solid var(--p)}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+a:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+h1,h2,h3{font-family:var(--fh),serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,80px)}
+h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:18px}
+.ar{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;direction:rtl;display:block;font-size:20px;opacity:.85;margin-top:6px}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;align-items:center;padding-block:clamp(36px,6vw,84px)}
+.hero .kind{font-weight:600;opacity:.85;margin-bottom:10px}
+.hero p.t{font-size:clamp(18px,2.2vw,22px);max-width:34ch;margin:16px 0 0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.art svg{width:100%;height:auto;display:block}
+/* poster */
+.L-poster .hero{background:var(--p);color:var(--bg)}
+.L-poster .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.L-poster .hero .btn{background:var(--a);border-color:var(--a);color:var(--i)}
+.L-poster .hero .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
+/* bold */
+.L-bold .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+.L-bold h1{text-transform:uppercase;font-size:clamp(48px,10vw,120px);line-height:.92}
+.L-bold h1 span{color:var(--p)}
+.L-bold .hero p.t{margin-inline:auto}
+.L-bold .hero .cta{justify-content:center}
+.L-bold .art{width:min(520px,100%)}
+.L-bold .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--p) 0 18px,var(--i) 18px 36px)}
+/* split */
+.L-split .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.L-split .art{order:-1;background:color-mix(in srgb,var(--a) 35%,var(--bg));border-radius:50% 50% 24px 24px;padding:6% 6% 0}
+.L-split h1{font-style:italic;color:var(--p)}
+@media(max-width:760px){.L-poster .hero .wrap,.L-split .hero .wrap{grid-template-columns:minmax(0,1fr)}.L-split .art{max-width:420px}}
+section.band{padding-block:clamp(44px,7vw,96px)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.svc div{background:var(--s);border-radius:min(var(--r),22px);padding:18px 20px;border:1px solid color-mix(in srgb,var(--i) 10%,transparent);display:flex;flex-direction:column;gap:4px}
+.svc h3{font-size:22px}
+.svc p{margin:0;opacity:.8;font-size:15px;flex:1}
+.svc .pr{font-weight:700;color:var(--p);margin-top:6px;font-variant-numeric:tabular-nums}
+.L-bold .svc div{border-left:5px solid var(--p)}
+.L-bold .svc .pr{color:var(--p)}
+.about{background:var(--s)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:start}
+.about p{font-size:19px;margin:0;max-width:60ch}
+.hl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hl li{padding:12px 16px;border-radius:min(var(--r),14px);background:var(--bg);font-weight:600;display:flex;gap:10px;align-items:center}
+.hl li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a);flex:none}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,60px)}
+@media(max-width:760px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+.hours{width:100%;border-collapse:collapse;font-size:18px}
+.hours td{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--i) 15%,transparent)}
+.hours td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.hours tr.now td{color:var(--p)}
+.contact{display:grid;gap:12px;font-size:18px}
+.contact .k{font-size:14px;opacity:.7;display:block}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+footer{background:var(--i);color:var(--bg);font-size:15px;padding-block:26px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--bg)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0004}
+.wa svg{width:32px;height:32px}
+@media(prefers-reduced-motion:no-preference){@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}.hero .wrap>div:first-child>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.32s}.hero .art{animation:pop .9s .15s cubic-bezier(.2,.7,.2,1) both}.svc div{transition:transform .2s}.svc div:hover{transform:translateY(-4px)}}
+.err{padding:60px 20px;text-align:center;font-family:system-ui}
+</style>
+</head>
+<body>
+<div class="pv" id="pv"><b>Template preview</b><span class="tag">Client file:</span><select id="pick" aria-label="Client"></select><span class="tag">Sample businesses, not real</span><a href="https://autotechserve.com/">AutoTechServe</a></div>
+<div id="site"><p class="err">Loading site…</p></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=v=>/^#[0-9a-f]{3,8}$/i.test(v||"")?v:null;
+const font=v=>/^[A-Za-z0-9 ]{2,40}$/.test(v||"")?v:null;
+const url=v=>/^https:\/\//.test(v||"")?v:"";
+const digits=v=>String(v||"").replace(/\D/g,"");
+
+const ART={
+cafe:`<svg viewBox="0 0 400 320" role="img" aria-label="Coffee pot and cup on a table">
+<ellipse cx="200" cy="292" rx="180" ry="14" fill="var(--i)" opacity=".18"/>
+<rect x="20" y="270" width="360" height="22" rx="6" fill="var(--a)"/>
+<path d="M95 268 C70 268 62 210 80 168 C88 150 104 140 120 138 L128 104 L112 100 L132 70 L152 100 L136 104 L144 138 C162 142 178 156 184 178 C196 222 182 268 160 268 Z" fill="var(--bg)"/>
+<path d="M144 138 C162 142 178 156 184 178 C196 222 182 268 160 268 L132 268 C150 240 154 180 144 138Z" fill="var(--i)" opacity=".15"/>
+<path d="M184 176 C214 160 224 140 236 120" stroke="var(--bg)" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M80 168 C60 180 58 214 78 226" stroke="var(--bg)" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="292" cy="266" rx="64" ry="10" fill="var(--bg)"/>
+<path d="M248 210 L336 210 L326 258 C324 266 260 266 258 258 Z" fill="var(--s)"/>
+<path d="M300 210 L336 210 L326 258 C324 264 306 266 296 265 Z" fill="var(--i)" opacity=".12"/>
+<ellipse cx="292" cy="210" rx="44" ry="8" fill="var(--i)" opacity=".75"/>
+<path d="M336 222 C356 222 356 246 330 248" stroke="var(--s)" stroke-width="7" fill="none"/>
+<g stroke="var(--bg)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"><path d="M278 196 C268 180 290 170 280 150"/><path d="M300 194 C290 176 312 166 302 140"/></g>
+<g fill="var(--a)"><ellipse cx="44" cy="256" rx="9" ry="14" transform="rotate(-20 44 256)"/><ellipse cx="62" cy="258" rx="9" ry="14" transform="rotate(15 62 258)"/><ellipse cx="370" cy="254" rx="8" ry="13" transform="rotate(25 370 254)"/></g>
+</svg>`,
+garage:`<svg viewBox="0 0 400 300" role="img" aria-label="Car on a service lift with a wrench">
+<rect x="0" y="262" width="400" height="38" fill="var(--s)"/>
+<rect x="60" y="200" width="16" height="64" fill="var(--a)"/><rect x="324" y="200" width="16" height="64" fill="var(--a)"/>
+<rect x="44" y="196" width="312" height="10" rx="3" fill="var(--p)"/>
+<path d="M48 186 C48 160 64 150 96 146 L140 112 C150 104 166 100 182 100 L262 100 C282 100 296 108 308 120 L336 148 C356 152 360 162 360 186 Z" fill="var(--p)"/>
+<path d="M150 118 L178 110 L224 110 L224 144 L128 144 Z M236 110 L270 110 C282 110 292 118 300 130 L310 144 L236 144 Z" fill="var(--bg)" opacity=".85"/>
+<path d="M48 172 L360 172 L360 186 L48 186 Z" fill="var(--i)" opacity=".18"/>
+<g><circle cx="110" cy="188" r="26" fill="var(--bg)"/><circle cx="110" cy="188" r="11" fill="var(--s)"/><circle cx="296" cy="188" r="26" fill="var(--bg)"/><circle cx="296" cy="188" r="11" fill="var(--s)"/></g>
+<rect x="340" y="156" width="18" height="10" rx="3" fill="var(--a)"/>
+<g transform="rotate(-35 210 50)"><rect x="150" y="42" width="110" height="16" rx="8" fill="var(--i)"/><path d="M262 30 a22 22 0 1 1 0 40 l0 -12 l12 0 l0 -16 l-12 0z" fill="var(--i)"/></g>
+<g stroke="var(--p)" stroke-width="4" stroke-linecap="round"><path d="M30 60 l20 0"/><path d="M40 50 l0 20"/><path d="M364 50 l16 0"/><path d="M372 42 l0 16"/></g>
+</svg>`,
+salon:`<svg viewBox="0 0 400 360" role="img" aria-label="Salon mirror with scissors, comb and a plant">
+<ellipse cx="200" cy="340" rx="170" ry="12" fill="var(--i)" opacity=".12"/>
+<rect x="70" y="300" width="260" height="34" rx="10" fill="var(--p)"/>
+<ellipse cx="200" cy="160" rx="96" ry="128" fill="var(--p)"/>
+<ellipse cx="200" cy="160" rx="80" ry="112" fill="var(--s)"/>
+<path d="M200 48 C250 48 280 100 280 160 C280 220 250 272 200 272 C230 240 240 120 200 48Z" fill="var(--a)" opacity=".45"/>
+<g stroke="var(--i)" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="112" cy="282" r="10"/><circle cx="134" cy="286" r="10"/><path d="M118 274 L160 236"/><path d="M128 278 L164 248"/></g>
+<rect x="232" y="282" width="70" height="10" rx="3" fill="var(--i)"/>
+<g stroke="var(--i)" stroke-width="3"><path d="M238 282 l0 -10"/><path d="M248 282 l0 -10"/><path d="M258 282 l0 -10"/><path d="M268 282 l0 -10"/><path d="M278 282 l0 -10"/><path d="M288 282 l0 -10"/></g>
+<path d="M332 300 L354 300 L350 334 L336 334Z" fill="var(--bg)"/>
+<g fill="var(--a)"><path d="M343 300 C320 270 330 240 343 220 C356 240 366 270 343 300Z"/><path d="M343 300 C360 274 380 266 392 268 C386 286 368 300 343 300Z"/><path d="M343 300 C326 280 304 276 294 280 C302 296 320 302 343 300Z"/></g>
+</svg>`
+};
+const WA=`<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>`;
+
+function todayRow(hours){
+ const d=new Date().getDay(); // 5 = Friday
+ return hours.findIndex(([day])=>/fri/i.test(day)?d===5:d!==5);
+}
+function render(c){
+ const t=c.theme||{},root=document.documentElement.style;
+ [["--bg",t.bg],["--i",t.ink],["--p",t.primary],["--a",t.accent],["--s",t.surface]].forEach(([k,v])=>col(v)&&root.setProperty(k,v));
+ root.setProperty("--r",(Number.isFinite(+t.radius)?Math.min(+t.radius,999):12)+"px");
+ const fh=font(t.font_head)||"Georgia",fb=font(t.font_body)||"system-ui";
+ root.setProperty("--fh",`"${fh}"`);root.setProperty("--fb",`"${fb}"`);
+ const fam=[...new Set([fh,fb])].filter(f=>f!=="Georgia"&&f!=="system-ui").map(f=>"family="+encodeURIComponent(f)+":ital,wght@0,400;0,600;0,700;1,700").join("&");
+ $("fonts").href=`https://fonts.googleapis.com/css2?${fam?fam+"&":""}family=Noto+Kufi+Arabic:wght@500&display=swap`;
+ document.title=c.name||"Local business";
+ const wa=digits(c.whatsapp),ph=c.phone||"",lay=["poster","bold","split"].includes(c.layout)?c.layout:"poster";
+ const waUrl=wa?`https://wa.me/${wa}`:"";
+ const name=esc(c.name),words=String(c.name||"").split(" ");
+ const h1=lay==="bold"&&words.length>1?`${esc(words.slice(0,-1).join(" "))} <span>${esc(words.at(-1))}</span>`:name;
+ const hrs=c.hours||[],now=todayRow(hrs);
+ $("site").className="L-"+lay;
+ $("site").innerHTML=`
+<nav><div class="wrap"><a class="logo" href="#top">${name}</a><div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Visit</a></div>${waUrl?`<a class="btn sm" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div></nav>
+<header class="hero" id="top"><div class="wrap">
+<div><div class="kind">${esc(c.kind)} · ${esc(c.city)}</div><h1>${h1}</h1>${c.tagline_ar?`<span class="ar" lang="ar">${esc(c.tagline_ar)}</span>`:""}
+<p class="t">${esc(c.tagline)}</p>
+<div class="cta">${waUrl?`<a class="btn" href="${waUrl}" target="_blank" rel="noopener">${esc(c.cta||"Message us on WhatsApp")}</a>`:""}<a class="btn alt" href="#services">See services</a></div></div>
+<div class="art">${ART[c.art]||ART.cafe}</div>
+</div></header>
+<section class="band" id="services"><div class="wrap"><h2>${c.art==="cafe"?"Menu":"Services"} and prices</h2>
+<div class="svc">${(c.services||[]).map(s=>`<div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><span class="pr">${esc(s.price)}</span></div>`).join("")}</div></div></section>
+<section class="band about" id="about"><div class="wrap"><div><h2>About ${name}</h2><p>${esc(c.about)}</p></div>
+<ul class="hl">${(c.highlights||[]).map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div></section>
+<section class="band visit" id="visit"><div class="wrap">
+<div><h2>Opening hours</h2><table class="hours"><tbody>${hrs.map(([d,h],i)=>`<tr class="${i===now?"now":""}"><td>${esc(d)}${i===now?" · today":""}</td><td>${esc(h)}</td></tr>`).join("")}</tbody></table></div>
+<div><h2>Find us</h2><div class="contact">
+<div><span class="k">Address</span>${esc(c.address)}</div>
+${ph?`<div><span class="k">Phone</span>${esc(ph)}</div>`:""}
+${c.email?`<div><span class="k">Email</span>${esc(c.email)}</div>`:""}
+<div class="row">${url(c.maps_url)?`<a class="btn" href="${esc(url(c.maps_url))}" target="_blank" rel="noopener">Open in Google Maps</a>`:""}${ph?`<a class="btn alt" href="tel:${digits(ph)}">Call</a>`:""}</div>
+</div></div></div></section>
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${name}, ${esc(c.city)}</span><span>Website by <a href="https://autotechserve.com/">AutoTechServe</a></span></div></footer>
+${waUrl?`<a class="wa" href="${waUrl}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA}</a>`:""}`;
+}
+
+let list=[];
+async function load(id){
+ try{const r=await fetch("clients/"+encodeURIComponent(id)+".json");if(!r.ok)throw 0;render(await r.json())}
+ catch{$("site").innerHTML=`<p class="err">Could not load the client file clients/${esc(id)}.json.</p>`}
+}
+function route(){
+ const h=location.hash.slice(1);
+ const id=list.some(x=>x.id===h)?h:list[0]?.id;
+ if(!id)return;$("pick").value=id;load(id);
+}
+$("site").addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const el=$(a.getAttribute("href").slice(1));if(el)el.scrollIntoView()});
+$("pick").addEventListener("change",()=>{location.hash=$("pick").value});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(list.some(x=>x.id===h))route()});
+fetch("clients/index.json").then(r=>r.json()).then(l=>{
+ list=Array.isArray(l)?l.filter(x=>/^[a-z0-9-]+$/.test(x.id)):[];
+ $("pick").innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.label||x.id)}</option>`).join("");
+ if(list.length<2)$("pv").hidden=true;
+ route();
+}).catch(()=>{$("site").innerHTML='<p class="err">Could not load clients/index.json.</p>'});
+}
+</script>
+</body>
+</html>
