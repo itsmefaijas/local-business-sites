@@ -1,0 +1,7 @@
+{
+  "name": "local-business-sites",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node tools/build.mjs", "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
